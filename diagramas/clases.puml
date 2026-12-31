@@ -1,0 +1,26 @@
+@startuml
+class Salida
+class Coche
+class Asiento
+class Solicitud
+class VersionSolicitud
+class Detalle
+class Viajero
+class Reserva
+Salida "1" -- "0..*" Coche
+Coche "1" -- "0..*" Asiento : R1
+Salida "1" -- "0..*" Solicitud
+Solicitud "1" *-- "1..*" VersionSolicitud
+VersionSolicitud "1" *-- "1..*" Detalle : R2
+Viajero "1" -- "0..*" Detalle
+Asiento "1" -- "0..*" Detalle
+Solicitud "1" -- "1..*" Viajero
+Asiento "1" -- "0..1" Reserva
+Viajero "1" -- "0..1" Reserva
+interface Repositorio
+Servicio ..> Repositorio : R3 / plano()
+Repositorio <|.. RepositorioPDO
+abstract class Reporte
+Reporte <|-- ReporteHTML : R4
+Reporte <|-- ReporteCSV
+@enduml

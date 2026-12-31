@@ -1,0 +1,5 @@
+{
+ "name":"taller/asientos",
+ "require":{"php":">=8.1","ext-pdo_mysql":"*"},
+ "autoload":{"classmap":["src/"]}
+}

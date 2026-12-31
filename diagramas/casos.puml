@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+actor Operador
+actor Supervisor
+actor Auditor
+rectangle "Reserva de grupo" {
+Operador --> (Corregir y registrar propuesta)
+Operador --> (Enviar a revisión)
+Supervisor --> (Confirmar reserva)
+Supervisor --> (Devolver con motivo)
+Supervisor --> (Ver historial)
+Operador --> (Ver historial)
+Auditor --> (Filtrar movimientos por sede y fecha)
+Auditor --> (Descargar CSV)
+(Descargar CSV) ..> (Filtrar movimientos por sede y fecha) : <<include>>
+}
+@enduml
