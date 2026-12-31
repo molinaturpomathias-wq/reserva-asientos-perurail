@@ -1,4 +1,5 @@
 <?php
+// R3. El servicio trabaja con este contrato. PDO se encarga de acceder a la base.
 interface Repositorio {
     public function transaccion(callable $operacion): mixed;
     public function consultar(string $sql, array $args=[]): array;

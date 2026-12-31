@@ -34,8 +34,8 @@ Si usas otro puerto web, antes ajusta la dirección, por ejemplo $env:URL_TREN="
 ## Cuatro fichas para evidencias.pdf
 En cada ficha pega el recorte del diagrama de clases, una captura de VS Code con ruta y números de línea, código marcado en ambos extremos, SQL aplicable y una ejecución real. Explica qué se perdería al quitar el vínculo.
 
-- R1. Asociación. src/Modelo.php, líneas 2 a 9. Cada asiento apunta a un coche y un coche admite 0..* asientos. Ubica la clave foránea asientos.coche en sql/01_esquema.sql. Compara A5 y B5 en la consulta del plano. Un número por sí solo no identifica el coche, la fila ni la salida.
-- R2. Composición. src/Modelo.php, líneas 10 a 20. VersionSolicitud crea sus detalles en agregar(). Muestra también la clave compuesta y el disparador detalle_fijo. Un detalle pertenece a una versión y no se reasigna. Al devolver se conserva el plano porque el asiento existe independientemente de la propuesta. Compruébalo con el ciclo de devolución.
+- R1. Asociación. src/Modelo.php, líneas 2 a 15. Cada asiento apunta a un coche y un coche admite 0..* asientos. Ubica la clave foránea asientos.coche en sql/01_esquema.sql. Compara A5 y B5 en la consulta del plano. Un número por sí solo no identifica el coche, la fila ni la salida.
+- R2. Composición. src/Modelo.php, líneas 17 a 30. VersionSolicitud crea sus detalles en agregar(). Muestra también la clave compuesta y el disparador detalle_fijo. Un detalle pertenece a una versión y no se reasigna. Al devolver se conserva el plano porque el asiento existe independientemente de la propuesta. Compruébalo con el ciclo de devolución.
 - R3. Dependencia y realización. Captura src/Servicio.php, líneas 3 y 56, y src/Repositorio.php, interfaz e implements. El servicio pide el plano a través del contrato. Una prueba podría pasar un repositorio en memoria que devuelva B6 en otra fila. Relaciónalo con P03.
 - R4. Herencia. Captura src/Reporte.php con abstract, extends, tabla() y ambas implementaciones de mostrar(). Compara las salidas de P07. El procedimiento consulta una fila por versión y cuenta los detalles por separado.
 

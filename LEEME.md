@@ -43,4 +43,4 @@ cmd /c "mysql -u root < sql\02_reiniciar.sql"
 ## Pruebas y entrega
 Lee pruebas/GUIA.md. Los diagramas SVG se abren en el navegador y los PUML son editables. La aplicación funciona sin Python. El verificador opcional usa Python 3.10+ y la biblioteca estándar.
 
-Guarda un commit real antes de probar. Comprueba que config/local.php, vendor y cualquier cookie o contraseña queden fuera de Git y de la entrega. Agrega evidencias.pdf con tus resultados, sube el repositorio y entrega Molina_Mathias_Actividad08_Caso03.zip junto al enlace Git. Este paquete inicial no incluye capturas de tu laptop ni un enlace publicado.
+Guarda un commit real antes de probar. Comprueba que config/local.php, vendor y cualquier cookie o contraseña queden fuera de Git y de la entrega. Agrega evidencias.pdf con tus resultados, sube el repositorio y entrega Molina_Mathias_Actividad08_Caso03.zip junto al enlace Git. El informe incluido corresponde al entorno de verificación indicado en el PDF.

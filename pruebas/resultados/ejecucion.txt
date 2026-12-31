@@ -1,0 +1,34 @@
+P01
+HTTP 200 #101 v2 · Confirmada · B5, B6, B7 · fila 1
+Correcto
+P02
+HTTP 200 #101 v2 · Confirmada · A4, A5, A6 · fila 1
+Correcto
+P03
+HTTP 409 HTTP 409 No hay suficientes asientos juntos en la misma fila. Volver al panel
+Correcto
+P04
+HTTP 403 HTTP 403 Tu cuenta no puede realizar esta operación. Volver al panel
+HTTP 403 HTTP 403 Tu cuenta no puede realizar esta operación. Volver al panel
+CSV de Sur Solicitud;Versión;Fecha;Cuenta;Acción;Motivo;Resultado;Viajeros
+Total;0;;;;;"Viajeros por versión";0
+
+Correcto
+P05
+HTTP 500 HTTP 500 Fallo simulado. Se revirtió la operación. Volver al panel
+HTTP 200 #101 v2 · Confirmada · B5, B6, B7 · fila 1
+Correcto
+P06
+HTTP 200 #101 v2 · Confirmada · B5, B6, B7 · fila 1
+HTTP 200 #101 v2 · Confirmada · B5, B6, B7 · fila 1
+HTTP 409 HTTP 409 La clave ya se usó con otros datos. Volver al panel
+Correcto
+P07
+Dos sesiones [200, 409]
+HTML = CSV. Dos movimientos, una confirmación.
+Correcto
+HTTP 200 #101 v2 · Devuelta · Revisar disponibilidad
+HTTP 200 #101 v3 · Borrador · B5, B6, B7 · fila 1
+HTTP 200 #101 v4 · En revisión · B5, B6, B7 · fila 1
+HTTP 200 #101 v5 · Confirmada · B5, B6, B7 · fila 1
+P01 a P07 y corrección verificadas. Se restauró la versión 1.

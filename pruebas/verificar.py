@@ -7,7 +7,19 @@ if '--reiniciar' not in sys.argv or not __debug__:
     sys.exit('Usa python pruebas/verificar.py --reiniciar. Se borrarán los datos de práctica de tren03.')
 base=os.getenv('URL_TREN','http://127.0.0.1/Caso03/public/')
 assert url.urlparse(base).hostname in ('localhost','127.0.0.1')
+from pathlib import Path
+destino=Path(os.getenv('CAPTURAS_TREN','.'))
+def guardar(nombre,texto):
+    if 'CAPTURAS_TREN' in os.environ:
+        (destino/nombre).write_text(texto,encoding='utf8')
 def pausa(texto):
+    if 'CAPTURAS_TREN' in os.environ:
+        for consulta in ['resumen','03_verificar']:
+            ruta='pruebas/' if consulta=='resumen' else 'sql/'
+            sql=Path(ruta+consulta+'.sql').read_text()
+            salida=subprocess.check_output(os.environ['CLI_TREN'].split(), input=sql.encode())
+            guardar(f'P0{n}_{texto.split()[0].strip(".")}_{consulta}.txt',salida.decode())
+
     if '--paso' in sys.argv:
         input(texto+' Ejecuta sql/03_verificar.sql y toma la captura. Pulsa Enter para continuar.')
 def datos(op='leer'):
@@ -16,7 +28,11 @@ def datos(op='leer'):
 def abrir(cliente,p=None,ruta=''):
     try: r=cliente.open(base+ruta,None if p is None else url.urlencode(p).encode(),timeout=12)
     except web.HTTPError as e: r=e
-    return r.code,r.read().decode('utf-8-sig')
+    body=r.read().decode('utf-8-sig')
+    if "CAPTURAS_TREN" in os.environ and p and 'accion' in p:
+        limpio=re.sub('<input[^>]*>', '', body)
+        guardar(f"P0{n}_{p['clave']}_{r.code}_{p['accion']}_{p['version']}_{len(list(destino.glob('P0'+str(n)+'_*.html')))}.html",limpio)
+    return r.code,body
 def sesion(i):
     c=web.build_opener(web.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     def token(t):
@@ -39,6 +55,8 @@ def reserva(ids):
 def auditoria():
     c,_=sesion(6)
     t=abrir(c)[1]
+    guardar('reporte.html',re.sub('<input[^>]*>', '', t))
+    guardar('Centro.csv',abrir(c,ruta='?csv=1')[1])
     rows=[[html.unescape(x) for x in re.findall('<td>(.*?)</td>',f)] for f in re.findall('<tr>(.*?)</tr>',t)]
     archivo=list(csv.reader(io.StringIO(abrir(c,ruta='?csv=1')[1]),delimiter=';'))
     assert rows==archivo and len(rows)==4 and rows[-1][1]=='2' and 'B5, B6, B7' in rows[2][6],rows
@@ -60,6 +78,7 @@ for n in range(1,8):
         sur,_=sesion(5)
         contenido=abrir(sur,ruta='?csv=1')[1]
         assert '101' not in contenido and 'Total;0;' in contenido and antes==datos()
+        guardar('Sur.csv',contenido)
         print('CSV de Sur',contenido)
     elif n==7:
         barrera=Barrier(2)
@@ -88,6 +107,7 @@ for n in range(1,8):
             assert previo==datos()
     print('Correcto')
     pausa('DESPUÉS.')
+n=8
 datos('reset')
 c,p=sesion(2)
 confirmar(c,dict(p,accion='Devolver',motivo='Revisar disponibilidad'))
@@ -95,6 +115,7 @@ o,q=sesion(1)
 confirmar(o,dict(q,accion='Corregir',version=2,motivo='Verificado'))
 confirmar(o,dict(q,accion='Enviar',version=3,clave='nuevo'))
 confirmar(c,dict(p,version=4,clave='final'))
+guardar('ciclo.json',json.dumps(datos()['detalles'],ensure_ascii=False,indent=2))
 assert len(datos()['detalles'])==15 and datos()['solicitudes'][0]['version']==5
 datos('reset')
 print('P01 a P07 y corrección verificadas. Se restauró la versión 1.')

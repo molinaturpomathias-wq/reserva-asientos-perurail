@@ -1,0 +1,15 @@
+id	estado	version	autor
+101	Confirmada	2	1
+letra	fila	numero	libre	nombre
+A	1	4	0	Elena
+A	1	5	0	Diego
+A	1	6	0	Sofía
+A	1	7	1	NULL
+B	1	5	1	NULL
+B	1	6	1	NULL
+B	1	7	1	NULL
+version	accion	cuenta	resultado	fecha	detalles
+1	Enviar	1	B5, B6 y B7 · fila 1	2026-12-30 20:38:56	3
+2	Confirmar	2	#101 v2 · Confirmada · A4, A5, A6 · fila 1	2026-12-30 20:38:56	3
+reservas
+3

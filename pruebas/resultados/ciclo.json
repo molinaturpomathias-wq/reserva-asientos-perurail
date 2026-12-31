@@ -1,0 +1,107 @@
+[
+  {
+    "solicitud": 101,
+    "version": 1,
+    "viajero": 1,
+    "asiento": 25,
+    "ubicacion": "B5 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 1,
+    "viajero": 2,
+    "asiento": 26,
+    "ubicacion": "B6 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 1,
+    "viajero": 3,
+    "asiento": 27,
+    "ubicacion": "B7 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 2,
+    "viajero": 1,
+    "asiento": 25,
+    "ubicacion": "B5 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 2,
+    "viajero": 2,
+    "asiento": 26,
+    "ubicacion": "B6 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 2,
+    "viajero": 3,
+    "asiento": 27,
+    "ubicacion": "B7 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 3,
+    "viajero": 1,
+    "asiento": 25,
+    "ubicacion": "B5 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 3,
+    "viajero": 2,
+    "asiento": 26,
+    "ubicacion": "B6 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 3,
+    "viajero": 3,
+    "asiento": 27,
+    "ubicacion": "B7 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 4,
+    "viajero": 1,
+    "asiento": 25,
+    "ubicacion": "B5 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 4,
+    "viajero": 2,
+    "asiento": 26,
+    "ubicacion": "B6 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 4,
+    "viajero": 3,
+    "asiento": 27,
+    "ubicacion": "B7 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 5,
+    "viajero": 1,
+    "asiento": 25,
+    "ubicacion": "B5 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 5,
+    "viajero": 2,
+    "asiento": 26,
+    "ubicacion": "B6 · fila 1"
+  },
+  {
+    "solicitud": 101,
+    "version": 5,
+    "viajero": 3,
+    "asiento": 27,
+    "ubicacion": "B7 · fila 1"
+  }
+]

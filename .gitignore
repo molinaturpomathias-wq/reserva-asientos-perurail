@@ -1,3 +1,5 @@
 /config/local.php
 /vendor/
 *.log
+
+historial.bundle

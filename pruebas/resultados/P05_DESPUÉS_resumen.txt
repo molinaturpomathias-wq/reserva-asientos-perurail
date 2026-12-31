@@ -1,0 +1,2 @@
+version	estado	movimientos	detalles	reservas	plazas	libres_A	fila_B6
+2	Confirmada	2	6	3	B5,B6,B7	3	1

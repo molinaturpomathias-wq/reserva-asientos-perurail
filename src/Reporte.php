@@ -1,10 +1,12 @@
 <?php
+// R4. La tabla se prepara una sola vez por reporte y cada formato decide cómo mostrarla.
 abstract class Reporte {
     public function __construct(protected array $filas){}
     final public function tabla(): array {
         $tabla=[['Solicitud','Versión','Fecha','Cuenta','Acción','Motivo','Resultado','Viajeros']];
         foreach($this->filas as $fila) $tabla[]=array_values($fila);
-        $tabla[]=['Total',count($this->filas),'','','','','Viajeros por versión',array_sum(array_column($this->filas,'viajeros'))];
+        $total=array_sum(array_column($this->filas,'viajeros'));
+        $tabla[]=['Total',count($this->filas),'','','','','Viajeros por versión',$total];
         return $tabla;
     }
     abstract public function mostrar(): void;

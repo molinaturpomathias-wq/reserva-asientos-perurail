@@ -1,0 +1,4 @@
+Solicitud;Versión;Fecha;Cuenta;Acción;Motivo;Resultado;Viajeros
+101;1;"2026-12-30 20:38:57";Mathias;Enviar;;"B5, B6 y B7 · fila 1";3
+101;2;"2026-12-30 20:38:57";Roy;Confirmar;;"#101 v2 · Confirmada · B5, B6, B7 · fila 1";3
+Total;2;;;;;"Viajeros por versión";6
